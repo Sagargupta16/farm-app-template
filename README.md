@@ -45,6 +45,7 @@ make docker-up
 
 - Backend API: http://localhost:8000
 - API Docs: http://localhost:8000/docs
+- MongoDB: `127.0.0.1:27017`, reachable from this machine only
 
 Compose bind-mounts the source tree and runs uvicorn with `--reload`, so `/` serves the frontend only after `make build` on the host. To run the production image on its own (frontend built in, served at `/`):
 
