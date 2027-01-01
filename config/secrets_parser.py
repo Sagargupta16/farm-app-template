@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import os
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import pymongo
 import yaml
@@ -32,7 +33,7 @@ mongodb_auth_source = os.getenv("MONGODB_AUTH_SOURCE", secrets["mongodb"].get("a
 # Connection string for MongoDB
 if mongodb_username and mongodb_password:
     MONGODB_URL = (
-        f"mongodb://{mongodb_username}:{mongodb_password}@{mongodb_host}:{mongodb_port}"
+        f"mongodb://{quote_plus(mongodb_username)}:{quote_plus(mongodb_password)}@{mongodb_host}:{mongodb_port}"
         f"/{mongodb_database}?authSource={mongodb_auth_source}"
     )
 else:

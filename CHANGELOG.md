@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.4] - 2027-01-01
+
+- Docker Compose publishes MongoDB on `127.0.0.1:27017` only. To reach it from another machine, change the port mapping and set your own `MONGODB_USERNAME` and `MONGODB_PASSWORD` first
+- The MongoDB username and password are percent-encoded in the connection string, so characters like `@`, `/` and `:` work. Write them as they are, not percent-encoded
+- `.version` is back in step with `pyproject.toml` (it still read 2.1.0)
+
 ## [2.1.3] - 2026-11-01
 
 - Removed `sonar-project.properties`. No workflow runs a Sonar scanner and SonarCloud is being disconnected from these repos, so new repos made from this template no longer carry a dead Sonar config
